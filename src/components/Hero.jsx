@@ -11,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const INTRO_AT = 0.55;
 
 // Phones: like desktop, the photo ends on the left and the name sits on the right
-const MOBILE_END = { x: '-25vw', y: '-13vh', scale: 0.7 };
+const MOBILE_END = { x: '-29vw', y: '-9vh', scale: 0.95 };
 
 export default function Hero() {
   const root = useRef(null);
@@ -29,6 +29,10 @@ export default function Hero() {
         },
         ctx => {
           const { desktop, reduce } = ctx.conditions;
+
+          // Phones: centre the photo inside GSAP's own transform, so the slide to the left
+          // always starts from the middle (the CSS translate can get lost otherwise)
+          if (!desktop) gsap.set('.hero-figure', { translate: 'none', x: 0, xPercent: -50 });
 
           if (reduce) {
             gsap.set('.hero-word', { autoAlpha: 0 });

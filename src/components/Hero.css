@@ -175,25 +175,21 @@
 
 /* ---------- mobile ---------- */
 @media (max-width: 767px) {
-  /* PORTFOLIO stacked as PORT / FOLIO, so it can be as big behind him as on desktop */
+  /* the full PORTFOLIO on one line, as wide as the screen, behind his back like desktop */
   .hero-word {
-    font-size: 40vw;
-    line-height: 0.8;
-    top: 35%;
+    font-size: 24.5vw;
+    top: 45%;
   }
 
-  .hero-word-line {
-    display: block;
-  }
-
+  /* small enough to sit beside his face, not behind it */
   .hero-word-kicker {
-    font-size: 1.15rem;
-    margin-bottom: 0.9rem;
+    font-size: 0.95rem;
+    margin-bottom: 0.55rem;
   }
 
   /* he stands lower, in front of the word; the bottom of the photo fades out */
   .hero-figure {
-    bottom: -17%;
+    bottom: -3%;
     height: 88%;
     -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 97%);
     mask-image: linear-gradient(to bottom, #000 72%, transparent 97%);

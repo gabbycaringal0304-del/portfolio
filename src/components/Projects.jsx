@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import ProjectShowcase from './ProjectShowcase';
-import ProjectsHall from './ProjectsHall';
+import ProjectsList from './ProjectsList';
 
 const PROJECTS = [
   {
@@ -154,27 +154,13 @@ const PROJECTS = [
   }
 ];
 
-// Every screenshot of every project, hung in order on the gallery walls
-const PRINTS = PROJECTS.flatMap(project => {
-  const { showcase } = project;
-  const base = { project: project.key, projectTitle: project.title, tags: project.tags };
-  return [
-    { ...base, src: showcase.image, title: showcase.heading },
-    ...showcase.features.flatMap(feature =>
-      feature.stack
-        ? feature.stack.map(item => ({ ...base, src: item.src, title: item.title }))
-        : [{ ...base, src: feature.image, title: feature.title }]
-    )
-  ];
-});
-
 export default function Projects() {
   const [active, setActive] = useState(null);
   const close = useCallback(() => setActive(null), []);
 
   return (
     <>
-      <ProjectsHall projects={PROJECTS} prints={PRINTS} onOpen={setActive} />
+      <ProjectsList projects={PROJECTS} onOpen={setActive} />
       <ProjectShowcase project={active} onClose={close} />
     </>
   );
