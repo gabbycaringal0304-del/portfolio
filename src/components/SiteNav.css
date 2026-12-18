@@ -1,0 +1,31 @@
+.site-nav {
+  position: fixed;
+  z-index: 50;
+  top: 1rem;
+  left: 50%;
+  translate: -50% 0;
+  max-width: calc(100vw - 1.5rem);
+}
+
+.site-nav .gooey-nav {
+  font-family: var(--body);
+}
+
+@media (max-width: 767px) {
+  .site-nav {
+    top: auto;
+    bottom: 1rem;
+  }
+
+  .site-nav .gooey-nav {
+    --gn-pad: 4px;
+    --gn-gap: 0px;
+    --gn-font: 12.5px;
+    --gn-x: 9px;
+    --gn-y: 8px;
+  }
+
+  .site-nav .gooey-nav__list {
+    flex-wrap: nowrap;
+  }
+}

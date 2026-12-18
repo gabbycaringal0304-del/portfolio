@@ -1,0 +1,324 @@
+.showcase {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #000;
+  animation: showcase-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes showcase-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The scrolling area: expanding screenshot first, then the feature stack */
+.showcase-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.showcase-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* ScrollExpand fills 100% height by default; here it must be as tall as its scroll track */
+.showcase .showcase-expand {
+  height: auto;
+}
+
+/* Project name over the resting frame */
+.showcase .scroll-expand__title {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.showcase .scroll-expand__hint {
+  bottom: 2rem;
+  color: var(--red);
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+/* Highlight text that fades in once the screenshot fills the screen */
+.showcase .scroll-expand__overlay {
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 0 6% 7%;
+  text-align: left;
+}
+
+.showcase-highlight {
+  max-width: 40rem;
+  color: #fff;
+}
+
+.showcase-kicker {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--red);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.showcase-heading {
+  margin: 0.9rem 0 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.showcase-text {
+  margin: 0.9rem 0 0;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.showcase-close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 2;
+}
+
+/* Darker at the bottom than the default scrim so the highlight reads on light screenshots */
+.showcase .scroll-expand__scrim {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.94), rgba(0, 0, 0, 0.6) 38%, rgba(0, 0, 0, 0.05) 70%);
+}
+
+.showcase-highlight {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+}
+
+.showcase-more {
+  display: block;
+  margin-top: 1.4rem;
+  color: var(--red);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Feature stack */
+.showcase-features {
+  position: relative;
+  padding-top: 8vh;
+  color: #fff;
+}
+
+.showcase-features-head {
+  padding: 0 clamp(1rem, 6%, 5rem) 6vh;
+}
+
+.showcase-features-title {
+  margin: 0.9rem 0 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.showcase .feature-card {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+  height: min(70vh, 620px);
+  padding: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #111;
+  color: #fff;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.08),
+    0 -12px 40px -16px rgb(0 0 0 / 0.6),
+    0 24px 48px -24px rgb(0 0 0 / 0.7);
+}
+
+.feature-card-shot {
+  position: relative;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.feature-card-shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  user-select: none;
+}
+
+/* Whole image shown, e.g. the row of phone screens */
+.feature-card-shot--contain img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.feature-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+  border-left: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.feature-card-number {
+  color: var(--red);
+  font-family: var(--display);
+  font-size: 1.4rem;
+  letter-spacing: 0.08em;
+}
+
+.feature-card-title {
+  margin: 0.4rem 0 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 3.2vw, 3rem);
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.feature-card-text {
+  margin: 1rem 0 0;
+  color: rgb(255 255 255 / 0.78);
+  font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+  line-height: 1.6;
+}
+
+.showcase-end {
+  display: flex;
+  justify-content: center;
+  padding: 4vh 1rem 12vh;
+}
+
+@media (max-width: 767px) {
+  .showcase .feature-card {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1.2fr) auto;
+    height: min(74vh, 640px);
+  }
+
+  .feature-card-body {
+    justify-content: flex-start;
+    padding: 1.25rem 1.25rem 1.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+    border-left: 0;
+  }
+
+  .feature-card-title {
+    font-size: 1.7rem;
+  }
+
+  .feature-card-text {
+    margin-top: 0.6rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+}
+
+/* Phone screens as a draggable card stack */
+.feature-card-shot--stack {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Room at the bottom for the hint, which sits over the padding */
+  padding: 0.75rem 0 2.1rem;
+  background: radial-gradient(circle at 50% 45%, #2a2a2a, #161616 70%);
+}
+
+.feature-card-stack {
+  height: 100%;
+  aspect-ratio: 687 / 906;
+  /* The fan leans the cards behind to the right */
+  margin-right: 5%;
+}
+
+.feature-card-stack-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.7rem;
+  color: rgb(255 255 255 / 0.55);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Phone app card: the feature name sits above the title of the screen on top */
+.feature-card-kicker {
+  margin-top: 0.5rem;
+  color: rgb(255 255 255 / 0.5);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.feature-card-swap {
+  animation: feature-swap 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes feature-swap {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.feature-card-dots {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 1.4rem;
+}
+
+.feature-card-dots span {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.25);
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.feature-card-dots span.is-active {
+  width: 1.4rem;
+  background: var(--red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-card-swap {
+    animation: none;
+  }
+}
+
+/* Wide (desktop) screenshots: sized by width instead of height */
+.feature-card-stack--wide {
+  width: 86%;
+  height: auto;
+  margin-right: 3%;
+}

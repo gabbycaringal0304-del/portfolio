@@ -1,0 +1,213 @@
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: transparent;
+  color: var(--ink);
+}
+
+/* ---------- top bar ---------- */
+.hero-bar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 4;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  /* same height as the floating menu so the label lines up with it */
+  min-height: calc(46px + 1rem);
+  padding: 1rem clamp(1.25rem, 4vw, 3rem) 0;
+  font-family: var(--body);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- big word, sits BEHIND the photo ---------- */
+.hero-word {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 44%;
+  translate: -50% -50%;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 20vw;
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+  color: var(--red);
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* small line above the top-left of PORTFOLIO */
+.hero-word-kicker {
+  position: absolute;
+  left: 0.03em;
+  bottom: 100%;
+  margin-bottom: 0.6rem;
+  font-family: var(--body);
+  font-size: clamp(1rem, 2vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+/* ---------- the photo(s), in front of the word ---------- */
+.hero-figure {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: -20%;
+  height: 122%;
+  aspect-ratio: 2 / 3;
+  translate: -50% 0;
+  transform-origin: 50% 0%;
+}
+
+/* soft spotlight behind the body so the black outfit separates from the black page */
+.hero-figure::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 8%;
+  width: 120%;
+  height: 70%;
+  translate: -50% 0;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05) 55%, transparent);
+  pointer-events: none;
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  user-select: none;
+  -webkit-user-drag: none;
+  /* faint light edge around the cut-out */
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.35)) drop-shadow(0 0 18px rgba(255, 255, 255, 0.08));
+}
+
+.hero-photo--2 {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ---------- intro text (right side) ---------- */
+.hero-intro {
+  position: absolute;
+  z-index: 3;
+  right: clamp(1.25rem, 6vw, 6rem);
+  top: 50%;
+  translate: 0 -50%;
+  width: min(46vw, 760px);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.hero-intro .intro-hello {
+  display: block;
+  margin: 0 0 0.75rem;
+  font-family: var(--body);
+  font-size: clamp(1rem, 1.6vw, 1.5rem);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.hero-intro .intro-name {
+  display: block;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(3rem, 7.5vw, 8.5rem);
+  line-height: 0.95;
+  color: var(--ink);
+}
+
+/* red underline accent under the name */
+.hero-intro::after {
+  content: '';
+  display: block;
+  width: 4.5rem;
+  height: 6px;
+  margin-top: 1.5rem;
+  background: var(--red);
+}
+
+/* ---------- scroll cue ---------- */
+.hero-scroll {
+  position: absolute;
+  z-index: 3;
+  left: clamp(1.25rem, 4vw, 3rem);
+  bottom: 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--body);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.hero-scroll i {
+  display: block;
+  width: 3rem;
+  height: 2px;
+  background: var(--ink);
+  transform-origin: left;
+  animation: scroll-cue 1.6s ease-in-out infinite;
+}
+
+@keyframes scroll-cue {
+  0%   { transform: scaleX(0); }
+  50%  { transform: scaleX(1); }
+  100% { transform: scaleX(0); transform-origin: right; }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 767px) {
+  .hero-word {
+    font-size: 21vw;
+    top: 38%;
+  }
+
+  .hero-figure {
+    bottom: 0;
+    height: 82%;
+  }
+
+  .hero-intro {
+    left: 1.25rem;
+    right: 1.25rem;
+    top: auto;
+    bottom: 2.5rem;
+    translate: none;
+    width: auto;
+  }
+
+  .hero-intro .intro-name {
+    font-size: clamp(2.5rem, 13vw, 4rem);
+  }
+
+  /* the menu sits at the bottom on phones */
+  .hero-scroll {
+    display: none;
+  }
+
+  .hero-intro {
+    bottom: 5.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll i { animation: none; }
+}

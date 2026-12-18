@@ -1,0 +1,113 @@
+.projects {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 7rem 1.5rem 5rem;
+  overflow: hidden;
+  color: var(--ink);
+  text-align: center;
+}
+
+.projects-title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(3rem, 10vw, 9rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.projects-hint {
+  margin: 1rem 0 0;
+  color: var(--red);
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Room above the folder for the pages that rise out when it opens */
+.projects-pair {
+  position: relative;
+  margin-top: clamp(9rem, 22vh, 13rem);
+}
+
+/* Page inside the folder: sizes follow the folder's scale */
+.project-card {
+  display: flex;
+  height: 100%;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: calc(3px * var(--folder-scale));
+  padding: calc(10px * var(--folder-scale)) calc(9px * var(--folder-scale));
+  color: #111;
+  font-family: var(--body);
+  text-align: left;
+}
+
+.project-card-number {
+  color: var(--red);
+  font-family: var(--display);
+  font-size: calc(9px * var(--folder-scale));
+  letter-spacing: 0.08em;
+}
+
+.project-card-title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: calc(12px * var(--folder-scale));
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.project-card-client {
+  color: #777;
+  font-size: calc(4.6px * var(--folder-scale));
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.project-card-text {
+  margin: calc(3px * var(--folder-scale)) 0 0;
+  color: #333;
+  font-size: calc(5.4px * var(--folder-scale));
+  line-height: 1.4;
+}
+
+.project-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(2px * var(--folder-scale));
+}
+
+/* SpecularButton sized to the page so it zooms with it */
+.project-card-action {
+  display: flex;
+  margin: auto 0 calc(5px * var(--folder-scale));
+}
+
+.project-card .project-card-button {
+  padding: calc(4.5px * var(--folder-scale)) calc(9px * var(--folder-scale));
+  font-family: var(--body);
+  font-size: calc(5.4px * var(--folder-scale));
+  font-weight: 700;
+}
+
+.project-card-tag {
+  padding: calc(1px * var(--folder-scale)) calc(3.5px * var(--folder-scale));
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font-size: calc(4.4px * var(--folder-scale));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 767px) {
+  .projects-pair {
+    margin-top: 8rem;
+  }
+}
