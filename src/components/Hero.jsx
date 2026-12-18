@@ -10,6 +10,9 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 // Scroll progress (0–1) after which the intro text mounts and shuffles in.
 const INTRO_AT = 0.55;
 
+// Phones: like desktop, the photo ends on the left and the name sits on the right
+const MOBILE_END = { x: '-25vw', y: '-13vh', scale: 0.7 };
+
 export default function Hero() {
   const root = useRef(null);
   const [showIntro, setShowIntro] = useState(false);
@@ -31,7 +34,7 @@ export default function Hero() {
             gsap.set('.hero-word', { autoAlpha: 0 });
             gsap.set('.hero-photo--1', { autoAlpha: 0 });
             gsap.set('.hero-photo--2', { autoAlpha: 1 });
-            gsap.set('.hero-figure', desktop ? { x: '-18vw' } : { y: '-6vh', scale: 0.62 });
+            gsap.set('.hero-figure', desktop ? { x: '-18vw' } : MOBILE_END);
             gsap.set('.hero-intro', { autoAlpha: 1 });
             setShowIntro(true);
             return;
@@ -53,7 +56,7 @@ export default function Hero() {
             .to('.hero-scroll', { autoAlpha: 0, duration: 0.15 }, 0)
             .to(
               '.hero-figure',
-              desktop ? { x: '-18vw', duration: 0.6 } : { y: '-6vh', scale: 0.62, duration: 0.6 },
+              desktop ? { x: '-18vw', duration: 0.6 } : { ...MOBILE_END, duration: 0.6 },
               0
             )
             .to('.hero-photo--1', { autoAlpha: 0, duration: 0.3 }, 0.2)
@@ -77,7 +80,8 @@ export default function Hero() {
 
       <h1 className="hero-word" aria-label="Welcome to my portfolio">
         <span className="hero-word-kicker" aria-hidden="true">Welcome to my</span>
-        PORTFOLIO
+        <span className="hero-word-line">PORT</span>
+        <span className="hero-word-line">FOLIO</span>
       </h1>
 
       <div className="hero-figure">

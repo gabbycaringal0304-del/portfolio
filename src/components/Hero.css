@@ -175,31 +175,46 @@
 
 /* ---------- mobile ---------- */
 @media (max-width: 767px) {
-  /* PORTFOLIO a little higher, so "Welcome to my" clears his head */
+  /* PORTFOLIO stacked as PORT / FOLIO, so it can be as big behind him as on desktop */
   .hero-word {
-    font-size: 21vw;
-    top: 33%;
+    font-size: 40vw;
+    line-height: 0.8;
+    top: 35%;
   }
 
-  /* fade the bottom of the photo, so the shrunken photo has no hard cut at the waist */
+  .hero-word-line {
+    display: block;
+  }
+
+  .hero-word-kicker {
+    font-size: 1.15rem;
+    margin-bottom: 0.9rem;
+  }
+
+  /* he stands lower, in front of the word; the bottom of the photo fades out */
   .hero-figure {
-    bottom: 0;
-    height: 82%;
+    bottom: -17%;
+    height: 88%;
     -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 97%);
     mask-image: linear-gradient(to bottom, #000 72%, transparent 97%);
   }
 
+  /* name on the right half, next to the photo, like desktop */
   .hero-intro {
-    left: 1.25rem;
-    right: 1.25rem;
-    top: auto;
-    bottom: 2.5rem;
-    translate: none;
+    left: 50%;
+    right: 1rem;
+    top: 46%;
+    bottom: auto;
+    translate: 0 -50%;
     width: auto;
   }
 
+  .hero-intro .intro-hello {
+    font-size: 0.95rem;
+  }
+
   .hero-intro .intro-name {
-    font-size: clamp(2.5rem, 13vw, 4rem);
+    font-size: clamp(2rem, 10.5vw, 3rem);
   }
 
   /* the menu sits at the bottom on phones */
@@ -207,9 +222,6 @@
     display: none;
   }
 
-  .hero-intro {
-    bottom: 5.5rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
