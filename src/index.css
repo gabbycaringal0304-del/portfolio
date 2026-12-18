@@ -57,6 +57,13 @@ main {
   z-index: 1;
 }
 
+/* phones: the menu floats at the bottom, so leave room for it after the last section */
+@media (max-width: 767px) {
+  main {
+    padding-bottom: 4.5rem;
+  }
+}
+
 /* temporary, until the real sections are designed */
 .placeholder {
   min-height: 100vh;

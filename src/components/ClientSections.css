@@ -1,0 +1,350 @@
+.cs-section {
+  position: relative;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 8rem 1.5rem;
+  color: var(--ink);
+}
+
+.cs-eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--red);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.cs-title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(3rem, 9vw, 8rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.cs-lead {
+  max-width: 42rem;
+  margin: 1.5rem 0 0;
+  font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.4;
+  color: rgb(255 255 255 / 0.85);
+}
+
+.cs-lead span,
+.cs-cta p span {
+  color: var(--red);
+}
+
+/* Services */
+.cs-services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin: 3.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.75rem 1.5rem 1.5rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 20px;
+  background: rgb(16 16 18 / 0.85);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.cs-card::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 3px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.cs-card:hover {
+  border-color: rgb(251 26 67 / 0.6);
+  transform: translateY(-4px);
+}
+
+.cs-card:hover::after {
+  transform: scaleX(1);
+}
+
+.cs-card-number {
+  font-family: var(--display);
+  font-size: 1.1rem;
+  color: var(--red);
+}
+
+.cs-card h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.cs-card p {
+  flex: 1;
+  margin: 0;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+.cs-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-tags li {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.75);
+}
+
+/* Testimonial */
+.cs-quote {
+  text-align: center;
+}
+
+.cs-quote figure {
+  position: relative;
+  max-width: 56rem;
+  margin: 1.5rem auto 0;
+}
+
+.cs-quote-mark {
+  display: block;
+  height: 0.55em;
+  font-family: var(--display);
+  font-size: clamp(7rem, 16vw, 12rem);
+  line-height: 1;
+  color: var(--red);
+}
+
+.cs-quote blockquote {
+  margin: 0;
+  font-size: clamp(1.4rem, 3.2vw, 2.4rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.cs-quote figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 2rem;
+}
+
+.cs-quote figcaption strong {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cs-quote figcaption span {
+  color: var(--ink-muted);
+}
+
+.cs-sample {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px dashed rgb(251 26 67 / 0.6);
+  border-radius: 999px;
+  color: var(--red);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Process */
+.cs-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin: 4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-steps::before {
+  content: '';
+  position: absolute;
+  top: 1.4rem;
+  left: 1.4rem;
+  right: 1.4rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--red), rgb(251 26 67 / 0.15));
+}
+
+.cs-step {
+  position: relative;
+}
+
+.cs-step-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  background: var(--bg);
+  font-family: var(--display);
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+
+.cs-step h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.7rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.cs-step p {
+  margin: 0;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+.cs-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 6rem;
+  padding: 3rem 1.5rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 28px;
+  background:
+    radial-gradient(60% 120% at 50% 0%, rgb(251 26 67 / 0.18), transparent 70%),
+    rgb(14 14 16 / 0.9);
+  text-align: center;
+}
+
+.cs-cta p {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.cs-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 2rem;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cs-button:hover,
+.cs-button:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgb(251 26 67 / 0.35);
+}
+
+.cs-button span {
+  transition: transform 0.2s ease;
+}
+
+.cs-button:hover span {
+  transform: translateX(4px);
+}
+
+.cs-cta small {
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+  text-wrap: balance;
+}
+
+.cs-cta p,
+.cs-lead,
+.cs-quote blockquote {
+  text-wrap: balance;
+}
+
+/* keep text readable over the moving background lines */
+.cs-step h3,
+.cs-step p,
+.cs-lead,
+.cs-quote blockquote,
+.cs-quote figcaption {
+  text-shadow: 0 0 10px #000, 0 0 3px #000;
+}
+
+@media (max-width: 819px) {
+  .cs-section {
+    padding: 5.5rem 1.25rem;
+  }
+
+  .cs-steps {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-left: 0.2rem;
+  }
+
+  .cs-steps::before {
+    top: 1.4rem;
+    bottom: 1.4rem;
+    left: 1.5rem;
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(180deg, var(--red), rgb(251 26 67 / 0.15));
+  }
+
+  .cs-step {
+    display: grid;
+    grid-template-columns: 2.8rem 1fr;
+    column-gap: 1.25rem;
+  }
+
+  .cs-step h3 {
+    margin-top: 0.5rem;
+  }
+
+  .cs-step p {
+    grid-column: 2;
+  }
+
+  .cs-cta {
+    margin-top: 4rem;
+  }
+}

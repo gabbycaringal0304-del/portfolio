@@ -3,6 +3,7 @@ import Hero from './components/Hero';
 import MagnetLines from './components/MagnetLines';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
+import { Services, Testimonial, Process } from './components/ClientSections';
 
 // Placeholders until these sections are designed
 function Placeholder({ id, title }) {
@@ -36,8 +37,11 @@ export default function App() {
         <Hero />
 
         <Placeholder id="about" title="About me" />
+        <Services />
         <Placeholder id="certificates" title="Certificates" />
         <Projects />
+        <Testimonial />
+        <Process />
         <Contact />
       </main>
     </>

@@ -175,14 +175,18 @@
 
 /* ---------- mobile ---------- */
 @media (max-width: 767px) {
+  /* PORTFOLIO a little higher, so "Welcome to my" clears his head */
   .hero-word {
     font-size: 21vw;
-    top: 38%;
+    top: 33%;
   }
 
+  /* fade the bottom of the photo, so the shrunken photo has no hard cut at the waist */
   .hero-figure {
     bottom: 0;
     height: 82%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 97%);
+    mask-image: linear-gradient(to bottom, #000 72%, transparent 97%);
   }
 
   .hero-intro {
