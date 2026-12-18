@@ -4,7 +4,13 @@
   top: 1rem;
   left: 50%;
   translate: -50% 0;
+  /* size to the menu itself, so it never squeezes onto two lines on tablets */
+  width: max-content;
   max-width: calc(100vw - 1.5rem);
+}
+
+.site-nav .gooey-nav__list {
+  flex-wrap: nowrap;
 }
 
 .site-nav .gooey-nav {

@@ -174,7 +174,8 @@
 }
 
 /* ---------- mobile ---------- */
-@media (max-width: 767px) {
+/* phones and portrait tablets */
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1100px) {
   /* the full PORTFOLIO on one line, as wide as the screen, behind his back like desktop */
   .hero-word {
     font-size: 24.5vw;
@@ -183,7 +184,7 @@
 
   /* small enough to sit beside his face, not behind it */
   .hero-word-kicker {
-    font-size: 0.95rem;
+    font-size: clamp(0.95rem, 2.4vw, 1.6rem);
     margin-bottom: 0.55rem;
   }
 
@@ -206,11 +207,11 @@
   }
 
   .hero-intro .intro-hello {
-    font-size: 0.95rem;
+    font-size: clamp(0.95rem, 2.4vw, 1.6rem);
   }
 
   .hero-intro .intro-name {
-    font-size: clamp(2rem, 10.5vw, 3rem);
+    font-size: clamp(2rem, 10.5vw, 6rem);
   }
 
   /* the menu sits at the bottom on phones */
@@ -218,6 +219,13 @@
     display: none;
   }
 
+}
+
+/* portrait tablets: the menu is at the top, so the label sits just below it */
+@media (orientation: portrait) and (min-width: 768px) and (max-width: 1100px) {
+  .hero-bar {
+    padding-top: 5rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

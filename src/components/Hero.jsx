@@ -23,16 +23,19 @@ export default function Hero() {
 
       mm.add(
         {
-          desktop: '(min-width: 768px) and (prefers-reduced-motion: no-preference)',
-          mobile: '(max-width: 767px) and (prefers-reduced-motion: no-preference)',
-          reduce: '(prefers-reduced-motion: reduce)'
+          // phones and portrait tablets share the stacked layout
+          small: '(max-width: 767px), (orientation: portrait) and (max-width: 1100px)',
+          reduce: '(prefers-reduced-motion: reduce)',
+          any: 'all'
         },
         ctx => {
-          const { desktop, reduce } = ctx.conditions;
+          const { small, reduce } = ctx.conditions;
+          const desktop = !small;
 
-          // Phones: centre the photo inside GSAP's own transform, so the slide to the left
+          // Centre the word and the photo inside GSAP's own transform, so the animation
           // always starts from the middle (the CSS translate can get lost otherwise)
-          if (!desktop) gsap.set('.hero-figure', { translate: 'none', x: 0, xPercent: -50 });
+          gsap.set('.hero-word', { translate: 'none', x: 0, y: 0, xPercent: -50, yPercent: -50 });
+          gsap.set('.hero-figure', { translate: 'none', x: 0, xPercent: -50 });
 
           if (reduce) {
             gsap.set('.hero-word', { autoAlpha: 0 });
